@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Diego Montesdeoca</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-circle"></div>
+            <span class="loader-text">DM</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">DM<span class="accent">.</span></div>
+        <div class="nav-links">
+            <a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a>
+            <a href="#perfil" class="nav-link" data-section="perfil">Perfil</a>
+            <a href="#formacion" class="nav-link" data-section="formacion">Formación</a>
+            <a href="#experiencia" class="nav-link" data-section="experiencia">Experiencia</a>
+            <a href="#habilidades" class="nav-link" data-section="habilidades">Habilidades</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="#perfil" class="mobile-link">Perfil</a>
+        <a href="#formacion" class="mobile-link">Formación</a>
+        <a href="#experiencia" class="mobile-link">Experiencia</a>
+        <a href="#habilidades" class="mobile-link">Habilidades</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg">
+            <div class="geometric-shape shape-1"></div>
+            <div class="geometric-shape shape-2"></div>
+            <div class="geometric-shape shape-3"></div>
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting animate-item">Hola, soy</p>
+                <h1 class="hero-name animate-item">
+                    <span class="name-line">Diego</span>
+                    <span class="name-line accent">Montesdeoca</span>
+                </h1>
+                <div class="hero-title-wrapper animate-item">
+                    <span class="hero-title" id="typewriter"></span>
+                    <span class="cursor">|</span>
+                </div>
+                <div class="hero-contact animate-item">
+                    <a href="tel:0992840546" class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0992840546</span>
+                    </a>
+                    <a href="mailto:diegomontes1505@gmail.com" class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>diegomontes1505@gmail.com</span>
+                    </a>
+                    <span class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Santo Domingo, Ecuador</span>
+                    </span>
+                </div>
+                <div class="hero-buttons animate-item">
+                    <a href="#perfil" class="btn btn-primary">
+                        <span>Ver CV</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="mailto:diegomontes1505@gmail.com" class="btn btn-outline">
+                        <span>Contactar</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image animate-item">
+                <div class="image-wrapper">
+                    <div class="image-border"></div>
+                    <div class="image-container">
+                        <img src="perfil.jpg" alt="Diego Montesdeoca" id="profileImg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="image-placeholder" style="display:none">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="image-decoration"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="section" id="perfil">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag animate-item">01</span>
+                <h2 class="section-title animate-item">Perfil <span class="accent">Profesional</span></h2>
+                <div class="section-line animate-item"></div>
+            </div>
+            <div class="profile-content">
+                <div class="profile-card animate-item">
+                    <div class="card-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <p class="profile-text">
+                        Estudiante de cuarto nivel de <strong>Ingeniería en Tecnologías de la Información</strong> en la 
+                        Universidad de las Fuerzas Armadas ESPE, con un año de experiencia en <strong>diseño gráfico y digital</strong> 
+                        aplicado a productos y catálogos comerciales. Bachiller con honores especializado en informática, 
+                        con formación en fundamentos y teoría de diseño web.
+                    </p>
+                    <p class="profile-text">
+                        Persona proactiva y autóctona, con capacidad de investigar y aprender de forma independiente 
+                        ante nuevos retos, y con interés en consolidar su desarrollo profesional adquiriendo experiencia 
+                        en el ámbito laboral.
+                    </p>
+                </div>
+                <div class="profile-stats animate-item">
+                    <div class="stat">
+                        <span class="stat-number" data-target="1">0</span>
+                        <span class="stat-label">Año de<br>Experiencia</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="4">0</span>
+                        <span class="stat-label">Nivel de<br>Carrera</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="10">0</span>
+                        <span class="stat-suffix">+</span>
+                        <span class="stat-label">Proyectos<br>Realizados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section section-alt" id="formacion">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag animate-item">02</span>
+                <h2 class="section-title animate-item">Formación <span class="accent">Académica</span></h2>
+                <div class="section-line animate-item"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item animate-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2023 – Actualidad</span>
+                        </div>
+                        <h3 class="timeline-title">Ingeniería en Tecnologías de la Información</h3>
+                        <h4 class="timeline-subtitle">Universidad de las Fuerzas Armadas ESPE</h4>
+                        <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> Sede Santo Domingo</p>
+                        <p class="timeline-desc">
+                            Cursando el cuarto nivel de la carrera, con formación en sistemas web, sistemas operativos, 
+                            modelos discretos, arquitectura de hardware, liderazgo e inglés.
+                        </p>
+                        <div class="timeline-tags">
+                            <span class="tag">Sistemas Web</span>
+                            <span class="tag">Sistemas Operativos</span>
+                            <span class="tag">Arquitectura HW</span>
+                            <span class="tag">Liderazgo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item animate-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Graduado</span>
+                        </div>
+                        <h3 class="timeline-title">Bachillerato Especializado en Informática</h3>
+                        <h4 class="timeline-subtitle">Colegio Fe y Alegría</h4>
+                        <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> Santo Domingo</p>
+                        <ul class="timeline-list">
+                            <li><i class="fas fa-award"></i> Graduado con honores</li>
+                            <li><i class="fas fa-flag"></i> Abanderado de la provincia</li>
+                            <li><i class="fas fa-palette"></i> Formación en fundamentos y teoría de diseño web</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experiencia">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag animate-item">03</span>
+                <h2 class="section-title animate-item">Experiencia <span class="accent">Laboral</span></h2>
+                <div class="section-line animate-item"></div>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card animate-item">
+                    <div class="exp-header">
+                        <div class="exp-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="exp-badge">Tiempo completo</div>
+                    </div>
+                    <h3 class="exp-title">Diseñador Gráfico</h3>
+                    <h4 class="exp-company">Importadora Tres Hermanos N.° 1</h4>
+                    <p class="exp-location"><i class="fas fa-map-marker-alt"></i> Santo Domingo</p>
+                    <ul class="exp-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Diseñó el material gráfico de los productos de la importadora, orientado a su presentación comercial.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Realizó la toma fotográfica de productos para su posterior uso en catálogos y material publicitario.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Editó fotografías y diseñó los distintos catálogos de productos de la empresa.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mantuvo un desempeño destacado, cumpliendo con los tiempos de entrega establecidos.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="exp-card animate-item">
+                    <div class="exp-header">
+                        <div class="exp-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="exp-badge">Freelance</div>
+                    </div>
+                    <h3 class="exp-title">Diseñador Gráfico Independiente</h3>
+                    <h4 class="exp-company">Trabajo Autónomo</h4>
+                    <p class="exp-location"><i class="fas fa-map-marker-alt"></i> Remoto</p>
+                    <ul class="exp-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Inicio de su trayectoria profesional elaborando diseños gráficos sencillos para distintos clientes.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sentó las bases de su experiencia en el área del diseño gráfico y digital.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Gestión directa con clientes para definición de requerimientos y entregables.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="habilidades">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag animate-item">04</span>
+                <h2 class="section-title animate-item">Habilidades <span class="accent">&amp; Idiomas</span></h2>
+                <div class="section-line animate-item"></div>
+            </div>
+            <div class="skills-grid">
+                <!-- Design Tools -->
+                <div class="skill-category animate-item">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-paint-brush"></i>
+                        Herramientas de Diseño
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Adobe Photoshop</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Canva</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="90"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Areas -->
+                <div class="skill-category animate-item">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-code"></i>
+                        Áreas Técnicas
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fas fa-image"></i> Diseño Gráfico y Digital</span>
+                        <span class="skill-tag"><i class="fas fa-camera"></i> Edición Fotográfica</span>
+                        <span class="skill-tag"><i class="fas fa-book"></i> Diseño de Catálogos</span>
+                        <span class="skill-tag"><i class="fas fa-globe"></i> Fundamentos de Diseño Web</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="skill-category animate-item">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-brain"></i>
+                        Competencias Personales
+                    </h3>
+                    <div class="soft-skills">
+                        <div class="soft-skill">
+                            <div class="soft-skill-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <span>Autoaprendizaje</span>
+                        </div>
+                        <div class="soft-skill">
+                            <div class="soft-skill-icon"><i class="fas fa-rocket"></i></div>
+                            <span>Proactividad</span>
+                        </div>
+                        <div class="soft-skill">
+                            <div class="soft-skill-icon"><i class="fas fa-search"></i></div>
+                            <span>Orientación al Detalle</span>
+                        </div>
+                        <div class="soft-skill">
+                            <div class="soft-skill-icon"><i class="fas fa-users"></i></div>
+                            <span>Trabajo en Equipo</span>
+                        </div>
+                        <div class="soft-skill">
+                            <div class="soft-skill-icon"><i class="fas fa-crown"></i></div>
+                            <span>Liderazgo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="skill-category animate-item">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-language"></i>
+                        Idiomas
+                    </h3>
+                    <div class="languages">
+                        <div class="language">
+                            <div class="language-flag">🇪🇨</div>
+                            <div class="language-info">
+                                <span class="language-name">Español</span>
+                                <span class="language-level">Nativo</span>
+                            </div>
+                            <div class="language-dots">
+                                <span class="dot filled"></span>
+                                <span class="dot filled"></span>
+                                <span class="dot filled"></span>
+                                <span class="dot filled"></span>
+                                <span class="dot filled"></span>
+                            </div>
+                        </div>
+                        <div class="language">
+                            <div class="language-flag">🇺🇸</div>
+                            <div class="language-info">
+                                <span class="language-name">Inglés</span>
+                                <span class="language-level">Intermedio</span>
+                            </div>
+                            <div class="language-dots">
+                                <span class="dot filled"></span>
+                                <span class="dot filled"></span>
+                                <span class="dot filled"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag animate-item">05</span>
+                <h2 class="section-title animate-item">Contacto<span class="accent">.</span></h2>
+                <div class="section-line animate-item"></div>
+            </div>
+            <div class="contact-grid animate-item">
+                <a href="mailto:diegomontes1505@gmail.com" class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+                    <span class="contact-card-label">Email</span>
+                    <span class="contact-card-value">diegomontes1505@gmail.com</span>
+                </a>
+                <a href="tel:0992840546" class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+                    <span class="contact-card-label">Teléfono</span>
+                    <span class="contact-card-value">0992840546</span>
+                </a>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span class="contact-card-label">Ubicación</span>
+                    <span class="contact-card-value">Santo Domingo, Ecuador</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">DM<span class="accent">.</span></div>
+                <p class="footer-text">&copy; 2026 Diego Montesdeoca. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
