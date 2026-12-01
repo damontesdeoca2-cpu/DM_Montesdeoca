@@ -996,6 +996,23 @@ body {
     color: var(--primary-dark);
 }
 
+/* Puesto destacado (La Cava · SuperLicores): ocupa todo el ancho */
+.exp-card-featured {
+    grid-column: 1 / -1;
+}
+
+.exp-card-featured::before {
+    transform: scaleX(1);
+}
+
+@media (min-width: 993px) {
+    .exp-card-featured .exp-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 40px;
+    }
+}
+
 /* Skills */
 .skills-grid {
     display: grid;
@@ -2389,6 +2406,12 @@ body.no-scroll {
         display: none;
     }
 
+    .exp-card-featured .exp-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 16pt;
+    }
+
     .exp-header {
         margin-bottom: 2pt;
         justify-content: flex-start;
@@ -2487,6 +2510,96 @@ body.no-scroll {
         width: 26px;
     }
 
+    /* Compactar para que el CV quepa en 2 páginas */
+    .section-header {
+        break-after: avoid;
+    }
+
+    .exp-card-featured {
+        break-inside: auto;
+    }
+
+    .exp-list li {
+        break-inside: avoid;
+    }
+
+    .exp-clients {
+        display: none !important;
+    }
+
+    .exp-list li,
+    .timeline-list li {
+        line-height: 1.45;
+        margin-bottom: 1.5pt;
+    }
+
+    .section {
+        padding: 5pt 0;
+    }
+
+    .skill-items {
+        gap: 3pt;
+    }
+
+    .skill-info {
+        margin-bottom: 2pt;
+    }
+
+    .skill-name,
+    .skill-percent {
+        font-size: 9pt;
+    }
+
+    .skill-bar {
+        height: 5px;
+    }
+
+    .language {
+        gap: 8px;
+    }
+
+    .language-info {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+    }
+
+    .language-dots .dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .skill-tags,
+    .soft-skills {
+        display: block;
+        line-height: 1.6;
+    }
+
+    .skill-tag,
+    .soft-skill {
+        display: inline;
+        border: none;
+        padding: 0;
+        font-size: 9pt;
+        color: var(--gray-700);
+    }
+
+    .skill-tag i,
+    .soft-skill-icon {
+        display: none;
+    }
+
+    .soft-skill span {
+        font-size: 9pt;
+        font-weight: 400;
+    }
+
+    .skill-tag:not(:last-child)::after,
+    .soft-skill:not(:last-child)::after {
+        content: " · ";
+        color: var(--gray-400);
+    }
+
     /* Portafolio resumido */
     #portafolio {
         break-inside: avoid;
@@ -2506,7 +2619,8 @@ body.no-scroll {
 
     .print-portfolio-strip img {
         width: 100%;
-        aspect-ratio: 9 / 16;
+        aspect-ratio: 4 / 5;
+        object-position: top;
         object-fit: cover;
         border-radius: 6px;
     }
