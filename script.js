@@ -34,13 +34,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Portfolio Filters
     setupPortfolioFilters();
+
+    // Lightbox (visor de diseños)
+    setupLightbox();
+
+    // Descargar CV (impresión / PDF)
+    setupPrint();
 });
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Particles
 function createParticles() {
     const container = document.getElementById('particles');
-    if (!container) return;
-    
+    if (!container || prefersReducedMotion) return;
+
     for (let i = 0; i < 30; i++) {
         const particle = document.createElement('div');
         particle.className = 'particle';
@@ -89,8 +97,10 @@ function setupNavigation() {
 
     // Hamburger
     hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        mobileMenu.classList.toggle('active');
+        const isOpen = hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        hamburger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
     });
 
     // Close mobile menu on link click
@@ -98,6 +108,8 @@ function setupNavigation() {
         link.addEventListener('click', () => {
             hamburger.classList.remove('active');
             mobileMenu.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Abrir menú');
         });
     });
 }
@@ -108,11 +120,16 @@ function setupTypewriter() {
     if (!element) return;
 
     const texts = [
-        'Estudiante de Ingeniería en TI',
         'Diseñador Gráfico y Digital',
-        'Bachiller con Honores',
-        'Autoaprendizaje y Proactividad'
+        'Contenido para Redes Sociales',
+        'Estudiante de Ingeniería en TI',
+        'Bachiller con Honores'
     ];
+
+    if (prefersReducedMotion) {
+        element.textContent = texts[0];
+        return;
+    }
 
     let textIndex = 0;
     let charIndex = 0;
@@ -261,33 +278,188 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Portfolio Filters
+// Portfolio Filters (un bloque por cliente)
 function setupPortfolioFilters() {
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    const projects = document.querySelectorAll('.portfolio-project');
+    const filtersBar = document.querySelector('.portfolio-filters');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Remove active class from all buttons
-            filterBtns.forEach(b => b.classList.remove('active'));
-            // Add active class to clicked button
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
 
             const filter = btn.getAttribute('data-filter');
 
-            portfolioItems.forEach(item => {
-                if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                    item.classList.remove('hidden');
-                    item.style.opacity = '0';
-                    item.style.transform = 'scale(0.8)';
-                    setTimeout(() => {
-                        item.style.opacity = '1';
-                        item.style.transform = 'scale(1)';
-                    }, 50);
-                } else {
-                    item.classList.add('hidden');
+            projects.forEach(project => {
+                const show = filter === 'all' || project.getAttribute('data-project') === filter;
+                project.classList.toggle('is-hidden', !show);
+                project.classList.remove('is-entering');
+                if (show) {
+                    // Las piezas recién mostradas deben verse aunque el observer aún no las haya marcado
+                    project.querySelectorAll('.animate-item').forEach(el => el.classList.add('visible'));
+                    void project.offsetWidth; // reinicia la animación de entrada
+                    project.classList.add('is-entering');
                 }
             });
+
+            // Si la barra de filtros quedó fuera de vista, volver a ella
+            if (filtersBar) {
+                const top = filtersBar.getBoundingClientRect().top;
+                if (top < 0) {
+                    filtersBar.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+}
+
+// Lightbox: ver cada diseño en tamaño completo
+function setupLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox) return;
+
+    const img = document.getElementById('lightboxImg');
+    const clientEl = document.getElementById('lightboxClient');
+    const titleEl = document.getElementById('lightboxTitle');
+    const descEl = document.getElementById('lightboxDesc');
+    const formatEl = document.getElementById('lightboxFormat');
+    const counterEl = document.getElementById('lightboxCounter');
+    const closeBtn = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
+
+    let items = [];
+    let index = 0;
+    let lastFocus = null;
+
+    // Solo navega entre las piezas visibles (respeta el filtro activo)
+    const visibleItems = () => Array.from(
+        document.querySelectorAll('.portfolio-project:not(.is-hidden) [data-full]')
+    );
+
+    function render() {
+        const trigger = items[index];
+        if (!trigger) return;
+        const full = trigger.getAttribute('data-full');
+
+        img.classList.add('loading');
+        img.onload = () => img.classList.remove('loading');
+        img.src = full;
+        img.alt = `${trigger.getAttribute('data-client')}: ${trigger.getAttribute('data-title')}`;
+
+        clientEl.textContent = trigger.getAttribute('data-client');
+        titleEl.textContent = trigger.getAttribute('data-title');
+        descEl.textContent = trigger.getAttribute('data-desc');
+        formatEl.textContent = trigger.getAttribute('data-format');
+        counterEl.textContent = `${index + 1} / ${items.length}`;
+
+        const single = items.length < 2;
+        prevBtn.hidden = single;
+        nextBtn.hidden = single;
+
+        // Precarga de las vecinas para que la navegación sea fluida
+        [index - 1, index + 1].forEach(i => {
+            const n = items[(i + items.length) % items.length];
+            if (n) new Image().src = n.getAttribute('data-full');
+        });
+    }
+
+    function open(trigger) {
+        items = visibleItems();
+        index = Math.max(0, items.indexOf(trigger));
+        lastFocus = trigger;
+        render();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+        // Esperar a que el visor sea visible para poder enfocarlo
+        setTimeout(() => closeBtn.focus(), 60);
+    }
+
+    function close() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+
+    function step(delta) {
+        if (items.length < 2) return;
+        index = (index + delta + items.length) % items.length;
+        render();
+    }
+
+    document.querySelectorAll('.portfolio-projects [data-full]').forEach(trigger => {
+        trigger.addEventListener('click', () => open(trigger));
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
+
+    // Clic en el fondo oscuro cierra
+    lightbox.addEventListener('click', e => {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-figure') || e.target.classList.contains('lightbox-media')) {
+            close();
+        }
+    });
+
+    document.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') step(-1);
+        else if (e.key === 'ArrowRight') step(1);
+        else if (e.key === 'Tab') {
+            // Mantener el foco dentro del visor
+            const focusables = [closeBtn, prevBtn, nextBtn].filter(b => !b.hidden);
+            const i = focusables.indexOf(document.activeElement);
+            e.preventDefault();
+            const next = e.shiftKey ? (i - 1 + focusables.length) % focusables.length : (i + 1) % focusables.length;
+            focusables[next].focus();
+        }
+    });
+
+    // Deslizar con el dedo en móviles
+    let touchX = null;
+    let touchY = null;
+    lightbox.addEventListener('touchstart', e => {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+        touchX = null;
+        touchY = null;
+    });
+}
+
+// Descargar CV: abre el diálogo de impresión (Guardar como PDF) con la versión imprimible
+function setupPrint() {
+    // El enlace impreso usa la dirección real donde está publicada la página
+    if (location.protocol.startsWith('http')) {
+        const base = (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, '');
+        document.querySelectorAll('[data-site-url]').forEach(el => {
+            const suffix = el.getAttribute('data-suffix');
+            el.textContent = suffix ? `${base}/${suffix}` : base;
+        });
+    }
+
+    document.querySelectorAll('[data-action="print"]').forEach(btn => {
+        btn.addEventListener('click', () => window.print());
+    });
+
+    window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('.animate-item').forEach(el => el.classList.add('visible'));
+        document.querySelectorAll('.skill-fill').forEach(fill => {
+            fill.style.width = fill.getAttribute('data-width') + '%';
         });
     });
 }

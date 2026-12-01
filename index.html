@@ -3,10 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Diego Montesdeoca</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Diego Montesdeoca | Diseñador Gráfico y Estudiante de Ingeniería en TI</title>
+    <meta name="description" content="CV y portafolio de Diego Montesdeoca: diseñador gráfico y digital en Santo Domingo, Ecuador. Contenido para redes sociales, campañas, catálogos y fotomontaje de producto. Estudiante de Ingeniería en Tecnologías de la Información (ESPE).">
+    <meta name="author" content="Diego Montesdeoca">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, etc.) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="es_EC">
+    <meta property="og:title" content="Diego Montesdeoca | Diseñador Gráfico y Digital">
+    <meta property="og:description" content="CV y portafolio: contenido para redes sociales, campañas y fotomontaje de producto para marcas de Santo Domingo, Ecuador.">
+    <meta property="og:url" content="https://corinaast.github.io/DM_Montesdeoca/">
+    <meta property="og:image" content="https://corinaast.github.io/DM_Montesdeoca/perfil.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='29' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EDM%3C/text%3E%3Ccircle cx='52' cy='40' r='3.5' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Loader -->
@@ -18,8 +34,8 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-logo">DM<span class="accent">.</span></div>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-logo">DM<span class="accent">.</span></a>
         <div class="nav-links">
             <a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a>
             <a href="#perfil" class="nav-link" data-section="perfil">Perfil</a>
@@ -27,10 +43,11 @@
             <a href="#experiencia" class="nav-link" data-section="experiencia">Experiencia</a>
             <a href="#habilidades" class="nav-link" data-section="habilidades">Habilidades</a>
             <a href="#portafolio" class="nav-link" data-section="portafolio">Portafolio</a>
+            <a href="#contacto" class="nav-link" data-section="contacto">Contacto</a>
         </div>
-        <div class="nav-hamburger" id="hamburger">
+        <button type="button" class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
             <span></span><span></span><span></span>
-        </div>
+        </button>
     </nav>
 
     <!-- Mobile Menu -->
@@ -41,8 +58,10 @@
         <a href="#experiencia" class="mobile-link">Experiencia</a>
         <a href="#habilidades" class="mobile-link">Habilidades</a>
         <a href="#portafolio" class="mobile-link">Portafolio</a>
+        <a href="#contacto" class="mobile-link">Contacto</a>
     </div>
 
+    <main>
     <!-- Hero Section -->
     <section class="hero" id="inicio">
         <div class="hero-bg">
@@ -60,12 +79,13 @@
                 </h1>
                 <div class="hero-title-wrapper animate-item">
                     <span class="hero-title" id="typewriter"></span>
-                    <span class="cursor">|</span>
+                    <span class="cursor" aria-hidden="true">|</span>
                 </div>
+                <p class="hero-print-title print-only">Diseñador Gráfico y Digital · Estudiante de Ingeniería en Tecnologías de la Información</p>
                 <div class="hero-contact animate-item">
-                    <a href="tel:0992840546" class="contact-item">
+                    <a href="tel:+593992840546" class="contact-item">
                         <i class="fas fa-phone"></i>
-                        <span>0992840546</span>
+                        <span>099 284 0546</span>
                     </a>
                     <a href="mailto:diegomontes1505@gmail.com" class="contact-item">
                         <i class="fas fa-envelope"></i>
@@ -75,13 +95,21 @@
                         <i class="fas fa-map-marker-alt"></i>
                         <span>Santo Domingo, Ecuador</span>
                     </span>
+                    <span class="contact-item print-only">
+                        <i class="fas fa-globe"></i>
+                        <span data-site-url>corinaast.github.io/DM_Montesdeoca</span>
+                    </span>
                 </div>
                 <div class="hero-buttons animate-item">
-                    <a href="#perfil" class="btn btn-primary">
-                        <span>Ver CV</span>
+                    <a href="#portafolio" class="btn btn-primary">
+                        <span>Ver portafolio</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="mailto:diegomontes1505@gmail.com" class="btn btn-outline">
+                    <button type="button" class="btn btn-outline" data-action="print">
+                        <span>Descargar CV</span>
+                        <i class="fas fa-file-arrow-down"></i>
+                    </button>
+                    <a href="#contacto" class="btn btn-outline">
                         <span>Contactar</span>
                         <i class="fas fa-paper-plane"></i>
                     </a>
@@ -91,7 +119,7 @@
                 <div class="image-wrapper">
                     <div class="image-border"></div>
                     <div class="image-container">
-                        <img src="perfil.jpg" alt="Diego Montesdeoca" id="profileImg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <img src="perfil.jpg" alt="Fotografía de Diego Montesdeoca" id="profileImg" width="896" height="1200" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                         <div class="image-placeholder" style="display:none">
                             <i class="fas fa-user"></i>
                         </div>
@@ -100,7 +128,7 @@
                 </div>
             </div>
         </div>
-        <div class="scroll-indicator">
+        <div class="scroll-indicator" aria-hidden="true">
             <div class="mouse">
                 <div class="mouse-wheel"></div>
             </div>
@@ -122,14 +150,14 @@
                         <i class="fas fa-user-tie"></i>
                     </div>
                     <p class="profile-text">
-                        Estudiante de cuarto nivel de <strong>Ingeniería en Tecnologías de la Información</strong> en la 
-                        Universidad de las Fuerzas Armadas ESPE, con un año de experiencia en <strong>diseño gráfico y digital</strong> 
-                        aplicado a productos y catálogos comerciales. Bachiller con honores especializado en informática, 
-                        con formación en fundamentos y teoría de diseño web.
+                        Estudiante de cuarto nivel de <strong>Ingeniería en Tecnologías de la Información</strong> en la
+                        Universidad de las Fuerzas Armadas ESPE, con un año de experiencia en <strong>diseño gráfico y digital</strong>
+                        aplicado a catálogos de productos y a <strong>contenido para redes sociales</strong> de marcas comerciales.
+                        Bachiller con honores especializado en informática, con formación en fundamentos y teoría de diseño web.
                     </p>
                     <p class="profile-text">
-                        Persona proactiva y autóctona, con capacidad de investigar y aprender de forma independiente 
-                        ante nuevos retos, y con interés en consolidar su desarrollo profesional adquiriendo experiencia 
+                        Persona proactiva y autodidacta, con capacidad para investigar y aprender de forma independiente
+                        ante nuevos retos, y con interés en consolidar su desarrollo profesional adquiriendo experiencia
                         en el ámbito laboral.
                     </p>
                 </div>
@@ -143,9 +171,9 @@
                         <span class="stat-label">Nivel de<br>Carrera</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-number" data-target="10">0</span>
+                        <span class="stat-number" data-target="30">0</span>
                         <span class="stat-suffix">+</span>
-                        <span class="stat-label">Proyectos<br>Realizados</span>
+                        <span class="stat-label">Piezas de<br>Diseño</span>
                     </div>
                 </div>
             </div>
@@ -172,12 +200,13 @@
                         <h4 class="timeline-subtitle">Universidad de las Fuerzas Armadas ESPE</h4>
                         <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> Sede Santo Domingo</p>
                         <p class="timeline-desc">
-                            Cursando el cuarto nivel de la carrera, con formación en sistemas web, sistemas operativos, 
+                            Cursando el cuarto nivel de la carrera, con formación en sistemas web, sistemas operativos,
                             modelos discretos, arquitectura de hardware, liderazgo e inglés.
                         </p>
                         <div class="timeline-tags">
                             <span class="tag">Sistemas Web</span>
                             <span class="tag">Sistemas Operativos</span>
+                            <span class="tag">Modelos Discretos</span>
                             <span class="tag">Arquitectura HW</span>
                             <span class="tag">Liderazgo</span>
                         </div>
@@ -251,21 +280,35 @@
                     </div>
                     <h3 class="exp-title">Diseñador Gráfico Independiente</h3>
                     <h4 class="exp-company">Trabajo Autónomo</h4>
-                    <p class="exp-location"><i class="fas fa-map-marker-alt"></i> Remoto</p>
+                    <p class="exp-location"><i class="fas fa-map-marker-alt"></i> Santo Domingo · Remoto</p>
                     <ul class="exp-list">
                         <li>
                             <i class="fas fa-check-circle"></i>
-                            <span>Inicio de su trayectoria profesional elaborando diseños gráficos sencillos para distintos clientes.</span>
+                            <span>Diseñó contenido para redes sociales (historias, publicaciones y promociones) para comercios de Santo Domingo y una marca del sector deportivo.</span>
                         </li>
                         <li>
                             <i class="fas fa-check-circle"></i>
-                            <span>Sentó las bases de su experiencia en el área del diseño gráfico y digital.</span>
+                            <span>Desarrolló campañas completas, como la secuencia de expectativa e inauguración de una nueva sucursal de La Cava Vinos &amp; Licores.</span>
                         </li>
                         <li>
                             <i class="fas fa-check-circle"></i>
-                            <span>Gestión directa con clientes para definición de requerimientos y entregables.</span>
+                            <span>Realizó fotomontaje y retoque de producto para lanzamientos, promociones y cartas de cócteles.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Gestionó directamente con los clientes la definición de requerimientos y entregables.</span>
                         </li>
                     </ul>
+                    <div class="exp-clients">
+                        <span class="exp-clients-label">Clientes</span>
+                        <div class="exp-clients-list">
+                            <span class="tag">La Cava Vinos &amp; Licores</span>
+                            <span class="tag">SuperLicores</span>
+                            <span class="tag">EasyBet EC</span>
+                            <span class="tag">Master Barber</span>
+                        </div>
+                    </div>
+                    <a href="#portafolio" class="exp-link">Ver trabajos en el portafolio <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -292,8 +335,8 @@
                                 <span class="skill-name">Adobe Photoshop</span>
                                 <span class="skill-percent">85%</span>
                             </div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="85"></div>
+                            <div class="skill-bar" role="progressbar" aria-label="Adobe Photoshop" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-width="85" style="--w: 85%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -301,8 +344,8 @@
                                 <span class="skill-name">Canva</span>
                                 <span class="skill-percent">90%</span>
                             </div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="90"></div>
+                            <div class="skill-bar" role="progressbar" aria-label="Canva" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-width="90" style="--w: 90%"></div>
                             </div>
                         </div>
                     </div>
@@ -316,7 +359,10 @@
                     </h3>
                     <div class="skill-tags">
                         <span class="skill-tag"><i class="fas fa-image"></i> Diseño Gráfico y Digital</span>
-                        <span class="skill-tag"><i class="fas fa-camera"></i> Edición Fotográfica</span>
+                        <span class="skill-tag"><i class="fas fa-hashtag"></i> Contenido para Redes Sociales</span>
+                        <span class="skill-tag"><i class="fas fa-bullhorn"></i> Campañas Publicitarias</span>
+                        <span class="skill-tag"><i class="fas fa-wand-magic-sparkles"></i> Fotomontaje y Retoque</span>
+                        <span class="skill-tag"><i class="fas fa-camera"></i> Fotografía y Edición de Producto</span>
                         <span class="skill-tag"><i class="fas fa-book"></i> Diseño de Catálogos</span>
                         <span class="skill-tag"><i class="fas fa-globe"></i> Fundamentos de Diseño Web</span>
                     </div>
@@ -349,6 +395,10 @@
                             <div class="soft-skill-icon"><i class="fas fa-crown"></i></div>
                             <span>Liderazgo</span>
                         </div>
+                        <div class="soft-skill">
+                            <div class="soft-skill-icon"><i class="fas fa-clock"></i></div>
+                            <span>Cumplimiento de Plazos</span>
+                        </div>
                     </div>
                 </div>
 
@@ -360,12 +410,12 @@
                     </h3>
                     <div class="languages">
                         <div class="language">
-                            <div class="language-flag">🇪🇨</div>
+                            <div class="language-flag"><img src="assets/flags/ec.png" alt="Bandera de Ecuador" width="40" height="27"></div>
                             <div class="language-info">
                                 <span class="language-name">Español</span>
                                 <span class="language-level">Nativo</span>
                             </div>
-                            <div class="language-dots">
+                            <div class="language-dots" aria-label="Nivel 5 de 5">
                                 <span class="dot filled"></span>
                                 <span class="dot filled"></span>
                                 <span class="dot filled"></span>
@@ -374,12 +424,12 @@
                             </div>
                         </div>
                         <div class="language">
-                            <div class="language-flag">🇺🇸</div>
+                            <div class="language-flag"><img src="assets/flags/us.png" alt="Bandera de Estados Unidos" width="40" height="21"></div>
                             <div class="language-info">
                                 <span class="language-name">Inglés</span>
                                 <span class="language-level">Intermedio</span>
                             </div>
-                            <div class="language-dots">
+                            <div class="language-dots" aria-label="Nivel 3 de 5">
                                 <span class="dot filled"></span>
                                 <span class="dot filled"></span>
                                 <span class="dot filled"></span>
@@ -394,111 +444,511 @@
     </section>
 
     <!-- Portfolio Section -->
-    <section class="section" id="portafolio">
+    <section class="section section-wide" id="portafolio">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag animate-item">05</span>
                 <h2 class="section-title animate-item">Portafolio <span class="accent">de Diseño</span></h2>
                 <div class="section-line animate-item"></div>
+                <p class="portfolio-intro animate-item">
+                    Piezas para redes sociales realizadas para marcas comerciales de Santo Domingo y contenido deportivo,
+                    organizadas por cliente. Haz clic en cualquier diseño para verlo en tamaño completo.
+                </p>
             </div>
 
             <!-- Filter Buttons -->
-            <div class="portfolio-filters animate-item">
-                <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="futbol">Fútbol</button>
-                <button class="filter-btn" data-filter="basket">Basketball</button>
-                <button class="filter-btn" data-filter="otro">Otros</button>
+            <div class="portfolio-filters animate-item" role="group" aria-label="Filtrar portafolio por cliente">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos <span class="filter-count">34</span></button>
+                <button type="button" class="filter-btn" data-filter="lacava" aria-pressed="false">La Cava <span class="filter-count">24</span></button>
+                <button type="button" class="filter-btn" data-filter="superlicores" aria-pressed="false">SuperLicores <span class="filter-count">2</span></button>
+                <button type="button" class="filter-btn" data-filter="easybet" aria-pressed="false">EasyBet EC <span class="filter-count">7</span></button>
+                <button type="button" class="filter-btn" data-filter="barber" aria-pressed="false">Master Barber <span class="filter-count">1</span></button>
             </div>
 
-            <!-- Portfolio Grid -->
-            <div class="portfolio-grid">
-                <div class="portfolio-item animate-item" data-category="futbol">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/la-liga.png" alt="La Liga">
-                        <div class="portfolio-overlay">
-                            <h3>La Liga</h3>
-                            <p>Diseño de tarjetas individuales de jugadores</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
+            <!-- Projects by client -->
+            <div class="portfolio-projects">
+            <article class="portfolio-project" data-project="lacava" id="proyecto-la-cava">
+                <header class="project-header animate-item">
+                    <div class="project-info">
+                        <span class="project-label"><i class="fas fa-star"></i> Proyecto destacado</span>
+                        <h3 class="project-title">La Cava <span class="project-title-sub">Vinos &amp; Licores</span></h3>
+                        <p class="project-desc">
+                            Licorería con sucursales en Santo Domingo (Terminal, Av. Quito y Av. Quevedo). Diseño de historias
+                            y publicaciones para Instagram y WhatsApp: lanzamientos de producto, promociones, carta de cócteles,
+                            eventos en el local y la campaña de apertura de una nueva sucursal.
+                        </p>
+                        <ul class="project-meta">
+                            <li><i class="fas fa-layer-group"></i> 24 piezas</li>
+                            <li><i class="fas fa-mobile-screen-button"></i> Historias 9:16 · Publicaciones 1:1</li>
+                            <li><i class="fas fa-share-nodes"></i> Instagram · WhatsApp · Linktree</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="tag">Redes sociales</span>
+                            <span class="tag">Campañas</span>
+                            <span class="tag">Fotomontaje</span>
+                            <span class="tag">Promociones</span>
+                            <span class="tag">Eventos</span>
                         </div>
                     </div>
+                    <figure class="project-phone">
+                        <button type="button" class="phone-frame" data-full="portfolio/la-cava/linktree.webp" data-title="Página de enlaces (Linktree)" data-desc="Página de enlaces de la marca con acceso a WhatsApp, catálogos por categoría y ubicaciones de las sucursales." data-client="La Cava Vinos &amp; Licores" data-format="Página de enlaces" aria-label="Ampliar: Página de enlaces (Linktree)">
+                            <img src="portfolio/la-cava/thumbs/linktree.webp" alt="La Cava Vinos &amp; Licores: Página de enlaces (Linktree)" width="400" height="870" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>Página de enlaces (Linktree)</figcaption>
+                    </figure>
+                </header>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-bullhorn"></i> Campaña: apertura de La Cava Av. Quevedo <span class="group-count">6</span></h4>
+                        <p class="group-desc">Secuencia de expectativa para la inauguración de la nueva sucursal: sobre lacrado, revelado progresivo de la fachada y anuncio del día del evento.</p>
+                    </div>
+                    <div class="portfolio-grid portfolio-grid-sequence">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/sobre-abre-aqui.webp" data-title="Teaser «Abre aquí»" data-desc="Publicación de expectativa con un sobre lacrado que lleva el monograma de la marca." data-client="La Cava Vinos &amp; Licores" data-format="Publicación 1:1" aria-label="Ampliar: Teaser «Abre aquí»">
+                                    <img src="portfolio/la-cava/thumbs/sobre-abre-aqui.webp" alt="La Cava Vinos &amp; Licores: Teaser «Abre aquí»" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-step" aria-hidden="true">1</span>
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Teaser «Abre aquí»</span>
+                                    <span class="portfolio-caption-format">Publicación 1:1</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/sobre-desliza-aqui.webp" data-title="Teaser «Desliza aquí»" data-desc="Versión para historias del sobre lacrado: invita a deslizar para descubrir el anuncio." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Teaser «Desliza aquí»">
+                                    <img src="portfolio/la-cava/thumbs/sobre-desliza-aqui.webp" alt="La Cava Vinos &amp; Licores: Teaser «Desliza aquí»" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-step" aria-hidden="true">2</span>
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Teaser «Desliza aquí»</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/sucursal-revelado-1.webp" data-title="Nueva sucursal · Revelado 1" data-desc="Primer anuncio con la fachada desenfocada, cinta de inauguración, fecha y hora del evento." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Nueva sucursal · Revelado 1">
+                                    <img src="portfolio/la-cava/thumbs/sucursal-revelado-1.webp" alt="La Cava Vinos &amp; Licores: Nueva sucursal · Revelado 1" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-step" aria-hidden="true">3</span>
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Nueva sucursal · Revelado 1</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/sucursal-revelado-2.webp" data-title="Nueva sucursal · Revelado 2" data-desc="La fachada gana nitidez para mantener la expectativa antes de la apertura." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Nueva sucursal · Revelado 2">
+                                    <img src="portfolio/la-cava/thumbs/sucursal-revelado-2.webp" alt="La Cava Vinos &amp; Licores: Nueva sucursal · Revelado 2" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-step" aria-hidden="true">4</span>
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Nueva sucursal · Revelado 2</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/sucursal-revelado-3.webp" data-title="Nueva sucursal · Revelado 3" data-desc="Se deja ver el letrero de la marca junto con la ubicación en Av. Quevedo." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Nueva sucursal · Revelado 3">
+                                    <img src="portfolio/la-cava/thumbs/sucursal-revelado-3.webp" alt="La Cava Vinos &amp; Licores: Nueva sucursal · Revelado 3" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-step" aria-hidden="true">5</span>
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Nueva sucursal · Revelado 3</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/sucursal-hoy.webp" data-title="Día de la inauguración" data-desc="Pieza final con la fachada nítida, horario del evento y la promoción de shots de tequila gratis." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Día de la inauguración">
+                                    <img src="portfolio/la-cava/thumbs/sucursal-hoy.webp" alt="La Cava Vinos &amp; Licores: Día de la inauguración" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-step" aria-hidden="true">6</span>
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Día de la inauguración</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                    </div>
                 </div>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-champagne-glasses"></i> Eventos y experiencias en el local <span class="group-count">3</span></h4>
+                        <p class="group-desc">Piezas para eventos en el local y fechas especiales.</p>
+                    </div>
+                    <div class="portfolio-grid">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/noche-despecho.webp" data-title="Noche de Despecho con DJ Tsachi" data-desc="Evento con promoción 2x1 de Aguardiente Amarillo, tipografía neón y fotografía del DJ en el local." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Noche de Despecho con DJ Tsachi">
+                                    <img src="portfolio/la-cava/thumbs/noche-despecho.webp" alt="La Cava Vinos &amp; Licores: Noche de Despecho con DJ Tsachi" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Noche de Despecho con DJ Tsachi</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/dia-cerveza.webp" data-title="Día Internacional de la Cerveza" data-desc="Pieza conmemorativa con iluminación cenital sobre la paleta oscura de la marca." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Día Internacional de la Cerveza">
+                                    <img src="portfolio/la-cava/thumbs/dia-cerveza.webp" alt="La Cava Vinos &amp; Licores: Día Internacional de la Cerveza" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Día Internacional de la Cerveza</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/juegos-de-mesa.webp" data-title="Área de juegos de mesa" data-desc="Presenta el área de juegos del local: UNO, Cartas Chupemos, Torre de shots y Basta 2.0." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Área de juegos de mesa">
+                                    <img src="portfolio/la-cava/thumbs/juegos-de-mesa.webp" alt="La Cava Vinos &amp; Licores: Área de juegos de mesa" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Área de juegos de mesa</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                    </div>
+                </div>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-tags"></i> Productos y promociones <span class="group-count">9</span></h4>
+                        <p class="group-desc">Lanzamientos de producto y promociones de temporada, con fotomontaje de producto e información de precio y sucursales.</p>
+                    </div>
+                    <div class="portfolio-grid">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/peroni-sixpack.webp" data-title="Peroni · 2 six-pack + vaso gratis" data-desc="Promoción de marca con montaje de producto sobre una mesa de madera y fondo claro." data-client="La Cava Vinos &amp; Licores" data-format="Publicación 3:4" aria-label="Ampliar: Peroni · 2 six-pack + vaso gratis">
+                                    <img src="portfolio/la-cava/thumbs/peroni-sixpack.webp" alt="La Cava Vinos &amp; Licores: Peroni · 2 six-pack + vaso gratis" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Peroni · 2 six-pack + vaso gratis</span>
+                                    <span class="portfolio-caption-format">Publicación 3:4</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/aguardiente-2x1.webp" data-title="Aguardiente Amarillo 2x1" data-desc="Promoción de un solo día con precio destacado y pedido por WhatsApp." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Aguardiente Amarillo 2x1">
+                                    <img src="portfolio/la-cava/thumbs/aguardiente-2x1.webp" alt="La Cava Vinos &amp; Licores: Aguardiente Amarillo 2x1" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Aguardiente Amarillo 2x1</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/aguardiente-shot.webp" data-title="Promoción Aguardiente" data-desc="Combo que señala sobre la fotografía lo que incluye: shot de vidrio, limón y sal." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Promoción Aguardiente">
+                                    <img src="portfolio/la-cava/thumbs/aguardiente-shot.webp" alt="La Cava Vinos &amp; Licores: Promoción Aguardiente" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Promoción Aguardiente</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/heineken-disponible.webp" data-title="Ya disponible: Heineken 600 ml" data-desc="Lanzamiento de la presentación retornable en las sucursales Terminal y Av. Quevedo." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Ya disponible: Heineken 600 ml">
+                                    <img src="portfolio/la-cava/thumbs/heineken-disponible.webp" alt="La Cava Vinos &amp; Licores: Ya disponible: Heineken 600 ml" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Ya disponible: Heineken 600 ml</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/club-disponible.webp" data-title="Ya disponible: Club 550 ml" data-desc="Lanzamiento de producto con la misma línea gráfica de la serie «Ya disponible»." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Ya disponible: Club 550 ml">
+                                    <img src="portfolio/la-cava/thumbs/club-disponible.webp" alt="La Cava Vinos &amp; Licores: Ya disponible: Club 550 ml" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Ya disponible: Club 550 ml</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/retornables-linea-a.webp" data-title="Cervezas retornables · Versión A" data-desc="Línea completa de retornables: Heineken, Club, Pilsener y Amstel." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Cervezas retornables · Versión A">
+                                    <img src="portfolio/la-cava/thumbs/retornables-linea-a.webp" alt="La Cava Vinos &amp; Licores: Cervezas retornables · Versión A" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Cervezas retornables · Versión A</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/retornables-linea-b.webp" data-title="Cervezas retornables · Versión B" data-desc="Variante de la misma pieza con titular caligráfico en amarillo." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Cervezas retornables · Versión B">
+                                    <img src="portfolio/la-cava/thumbs/retornables-linea-b.webp" alt="La Cava Vinos &amp; Licores: Cervezas retornables · Versión B" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Cervezas retornables · Versión B</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/retornables-club.webp" data-title="Retornables: Club 550 ml" data-desc="Producto individual con su jaba para comunicar la venta por caja." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Retornables: Club 550 ml">
+                                    <img src="portfolio/la-cava/thumbs/retornables-club.webp" alt="La Cava Vinos &amp; Licores: Retornables: Club 550 ml" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Retornables: Club 550 ml</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/retornables-pilsener.webp" data-title="Retornables: Pilsener 600 ml" data-desc="Pieza de la misma serie con la jaba amarilla característica de la marca." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Retornables: Pilsener 600 ml">
+                                    <img src="portfolio/la-cava/thumbs/retornables-pilsener.webp" alt="La Cava Vinos &amp; Licores: Retornables: Pilsener 600 ml" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Retornables: Pilsener 600 ml</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                    </div>
+                </div>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-martini-glass-citrus"></i> Carta de cócteles <span class="group-count">5</span></h4>
+                        <p class="group-desc">Serie para promocionar la barra de cócteles, con fotografía de producto sobre bandeja dorada.</p>
+                    </div>
+                    <div class="portfolio-grid">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/cocteles-favoritos.webp" data-title="Todos tus cócteles favoritos" data-desc="Pieza de carta con fondo negro, tipografía caligráfica dorada y follaje tropical." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Todos tus cócteles favoritos">
+                                    <img src="portfolio/la-cava/thumbs/cocteles-favoritos.webp" alt="La Cava Vinos &amp; Licores: Todos tus cócteles favoritos" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Todos tus cócteles favoritos</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/cocteles-premium-duo.webp" data-title="Cócteles Premium · Dúo" data-desc="Presentación de dos cócteles de autor con pedido por WhatsApp." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Cócteles Premium · Dúo">
+                                    <img src="portfolio/la-cava/thumbs/cocteles-premium-duo.webp" alt="La Cava Vinos &amp; Licores: Cócteles Premium · Dúo" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Cócteles Premium · Dúo</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/cocteles-premium-sour.webp" data-title="Cócteles Premium · Sour" data-desc="Cóctel individual con espuma y espiral de limón sobre la bandeja dorada." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Cócteles Premium · Sour">
+                                    <img src="portfolio/la-cava/thumbs/cocteles-premium-sour.webp" alt="La Cava Vinos &amp; Licores: Cócteles Premium · Sour" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Cócteles Premium · Sour</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/cocteles-premium-verde.webp" data-title="Cócteles Premium · Verde" data-desc="Cóctel cremoso con cerezas y albahaca, en la misma línea visual de la serie." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Cócteles Premium · Verde">
+                                    <img src="portfolio/la-cava/thumbs/cocteles-premium-verde.webp" alt="La Cava Vinos &amp; Licores: Cócteles Premium · Verde" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Cócteles Premium · Verde</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/la-cava/cocteles-3x10.webp" data-title="Promoción 3 cócteles por $10" data-desc="Promoción exclusiva de La Cava Av. Quito con pedido por WhatsApp." data-client="La Cava Vinos &amp; Licores" data-format="Historia 9:16" aria-label="Ampliar: Promoción 3 cócteles por $10">
+                                    <img src="portfolio/la-cava/thumbs/cocteles-3x10.webp" alt="La Cava Vinos &amp; Licores: Promoción 3 cócteles por $10" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Promoción 3 cócteles por $10</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                    </div>
+                </div>
+            </article>
 
-                <div class="portfolio-item animate-item" data-category="futbol">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/serie-a.png" alt="Serie A">
-                        <div class="portfolio-overlay">
-                            <h3>Serie A Italia</h3>
-                            <p>Diseño de presents de jugadores</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
-                        </div>
+            <article class="portfolio-project" data-project="superlicores" id="proyecto-superlicores">
+                <header class="project-header project-header-compact animate-item">
+                    <div class="project-info">
+                        <span class="project-label"><i class="fas fa-store"></i> Distribuidora de licores</span>
+                        <h3 class="project-title">SuperLicores <span class="project-title-sub">Distribuidora</span></h3>
+                        <p class="project-desc">Promociones de producto para redes sociales con la identidad verde y amarilla de la marca, el número de pedidos y el mensaje de distribuidor directo.</p>
+                        <ul class="project-meta">
+                            <li><i class="fas fa-layer-group"></i> 2 piezas</li>
+                            <li><i class="fas fa-mobile-screen-button"></i> Historia 9:16 · Publicación 1:1</li>
+                        </ul>
+                    </div>
+                </header>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-wine-bottle"></i> Promociones de producto <span class="group-count">2</span></h4>
+                    </div>
+                    <div class="portfolio-grid">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/superlicores/casillero-del-diablo.webp" data-title="2 Casillero del Diablo + wine stopper" data-desc="Promoción por compra de dos botellas, con un tapón de vino de regalo y aviso de stock limitado." data-client="SuperLicores Distribuidora" data-format="Publicación 1:1" aria-label="Ampliar: 2 Casillero del Diablo + wine stopper">
+                                    <img src="portfolio/superlicores/thumbs/casillero-del-diablo.webp" alt="SuperLicores Distribuidora: 2 Casillero del Diablo + wine stopper" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">2 Casillero del Diablo + wine stopper</span>
+                                    <span class="portfolio-caption-format">Publicación 1:1</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/superlicores/promociones-activas.webp" data-title="Promociones activas" data-desc="Historia con whisky Something Special y Aguardiente Amarillo sobre una ambientación de bar." data-client="SuperLicores Distribuidora" data-format="Historia 9:16" aria-label="Ampliar: Promociones activas">
+                                    <img src="portfolio/superlicores/thumbs/promociones-activas.webp" alt="SuperLicores Distribuidora: Promociones activas" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Promociones activas</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
                     </div>
                 </div>
+            </article>
 
-                <div class="portfolio-item animate-item" data-category="futbol">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/bundesliga.png" alt="Bundesliga">
-                        <div class="portfolio-overlay">
-                            <h3>Bundesliga</h3>
-                            <p>Diseño gráfico deportivo</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
-                        </div>
+            <article class="portfolio-project" data-project="easybet" id="proyecto-easybet">
+                <header class="project-header project-header-compact animate-item">
+                    <div class="project-info">
+                        <span class="project-label"><i class="fas fa-trophy"></i> Contenido deportivo</span>
+                        <h3 class="project-title">EasyBet <span class="project-title-sub">EC</span></h3>
+                        <p class="project-desc">Historias de Instagram con la programación de partidos de fútbol y baloncesto: escudos, horarios, jugadores destacados y cuotas, en un sistema visual que se adapta a cada liga.</p>
+                        <ul class="project-meta">
+                            <li><i class="fas fa-layer-group"></i> 7 piezas</li>
+                            <li><i class="fas fa-mobile-screen-button"></i> Historias 9:16</li>
+                            <li><i class="fas fa-futbol"></i> LaLiga · Serie A · Bundesliga · LigaPro · NBA</li>
+                        </ul>
+                    </div>
+                </header>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-futbol"></i> Carteleras de partidos <span class="group-count">7</span></h4>
+                    </div>
+                    <div class="portfolio-grid">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/la-liga.webp" data-title="LaLiga" data-desc="Cartelera de la jornada con horarios y cuotas de cuatro partidos." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: LaLiga">
+                                    <img src="portfolio/easybet/thumbs/la-liga.webp" alt="EasyBet EC: LaLiga" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">LaLiga</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/serie-a.webp" data-title="Serie A" data-desc="Partidos del sábado con escudos, horarios y cuotas." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: Serie A">
+                                    <img src="portfolio/easybet/thumbs/serie-a.webp" alt="EasyBet EC: Serie A" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Serie A</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/bundesliga.webp" data-title="Bundesliga" data-desc="Partidos del domingo con jugadores destacados y cuotas." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: Bundesliga">
+                                    <img src="portfolio/easybet/thumbs/bundesliga.webp" alt="EasyBet EC: Bundesliga" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Bundesliga</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/europa-league.webp" data-title="Europa League" data-desc="Partido destacado Leverkusen vs. Qarabag, con jugadores y cuotas." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: Europa League">
+                                    <img src="portfolio/easybet/thumbs/europa-league.webp" alt="EasyBet EC: Europa League" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Europa League</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/libertadores.webp" data-title="Copa Libertadores" data-desc="Cinco partidos de la jornada con horarios y cuotas." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: Copa Libertadores">
+                                    <img src="portfolio/easybet/thumbs/libertadores.webp" alt="EasyBet EC: Copa Libertadores" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Copa Libertadores</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/liga-pro.webp" data-title="LigaPro Ecuador" data-desc="Partido destacado LDU Quito vs. Imbabura con cuotas principales y secundarias." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: LigaPro Ecuador">
+                                    <img src="portfolio/easybet/thumbs/liga-pro.webp" alt="EasyBet EC: LigaPro Ecuador" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">LigaPro Ecuador</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/easybet/nba.webp" data-title="NBA" data-desc="Juegos de la noche con jugadores destacados y cuotas por partido." data-client="EasyBet EC" data-format="Historia 9:16" aria-label="Ampliar: NBA">
+                                    <img src="portfolio/easybet/thumbs/nba.webp" alt="EasyBet EC: NBA" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">NBA</span>
+                                    <span class="portfolio-caption-format">Historia 9:16</span>
+                                </figcaption>
+                            </figure>
                     </div>
                 </div>
+            </article>
 
-                <div class="portfolio-item animate-item" data-category="futbol">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/liga-pro.png" alt="Liga Pro">
-                        <div class="portfolio-overlay">
-                            <h3>Liga Pro Ecuador</h3>
-                            <p>Tarjetas individuales de jugadores</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
-                        </div>
+            <article class="portfolio-project" data-project="barber" id="proyecto-master-barber">
+                <header class="project-header project-header-compact animate-item">
+                    <div class="project-info">
+                        <span class="project-label"><i class="fas fa-scissors"></i> Barbería</span>
+                        <h3 class="project-title">Master <span class="project-title-sub">Barber</span></h3>
+                        <p class="project-desc">Publicidad para la línea premium de cuidado de barba, con fotografía de producto, modelo y llamado a la acción hacia la tienda en línea.</p>
+                        <ul class="project-meta">
+                            <li><i class="fas fa-layer-group"></i> 1 pieza</li>
+                            <li><i class="fas fa-mobile-screen-button"></i> Publicación 1:1</li>
+                        </ul>
+                    </div>
+                </header>
+                <div class="project-group">
+                    <div class="group-head">
+                        <h4 class="group-title"><i class="fas fa-scissors"></i> Publicidad de producto <span class="group-count">1</span></h4>
+                    </div>
+                    <div class="portfolio-grid">
+                            <figure class="portfolio-item animate-item">
+                                <button type="button" class="portfolio-image" data-full="portfolio/master-barber/promo-crown-noxidil.webp" data-title="Promo Crown Noxidil" data-desc="Publicidad de producto para el crecimiento de barba, con modelo y llamado a visitar la web." data-client="Master Barber" data-format="Publicación 1:1" aria-label="Ampliar: Promo Crown Noxidil">
+                                    <img src="portfolio/master-barber/thumbs/promo-crown-noxidil.webp" alt="Master Barber: Promo Crown Noxidil" width="480" height="853" loading="lazy" decoding="async">
+                                    <span class="portfolio-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                </button>
+                                <figcaption>
+                                    <span class="portfolio-caption-title">Promo Crown Noxidil</span>
+                                    <span class="portfolio-caption-format">Publicación 1:1</span>
+                                </figcaption>
+                            </figure>
                     </div>
                 </div>
+            </article>
+            </div>
 
-                <div class="portfolio-item animate-item" data-category="futbol">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/libertadores.png" alt="Copa Libertadores">
-                        <div class="portfolio-overlay">
-                            <h3>Copa Libertadores</h3>
-                            <p>Diseño de contenido visual</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
-                        </div>
-                    </div>
+            <!-- Solo en la versión impresa / PDF -->
+            <div class="print-only print-portfolio">
+                <p>
+                    <strong>34 piezas</strong> para La Cava Vinos &amp; Licores, SuperLicores Distribuidora, EasyBet EC y Master Barber:
+                    campañas de lanzamiento, promociones, eventos, carta de cócteles y carteleras deportivas.
+                </p>
+                <div class="print-portfolio-strip">
+                    <img src="portfolio/la-cava/thumbs/sucursal-hoy.webp" alt="">
+                    <img src="portfolio/la-cava/thumbs/noche-despecho.webp" alt="">
+                    <img src="portfolio/la-cava/thumbs/peroni-sixpack.webp" alt="">
+                    <img src="portfolio/la-cava/thumbs/cocteles-favoritos.webp" alt="">
+                    <img src="portfolio/superlicores/thumbs/promociones-activas.webp" alt="">
+                    <img src="portfolio/easybet/thumbs/la-liga.webp" alt="">
+                    <img src="portfolio/la-cava/thumbs/aguardiente-2x1.webp" alt="">
+                    <img src="portfolio/la-cava/thumbs/juegos-de-mesa.webp" alt="">
                 </div>
-
-                <div class="portfolio-item animate-item" data-category="futbol">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/europa-league.png" alt="Europa League">
-                        <div class="portfolio-overlay">
-                            <h3>Europa League</h3>
-                            <p>Diseño de presents deportivos</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="portfolio-item animate-item" data-category="basket">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/nba.png" alt="NBA">
-                        <div class="portfolio-overlay">
-                            <h3>NBA</h3>
-                            <p>Diseño de jugadores de basketball</p>
-                            <span class="portfolio-tag">Diseño Gráfico</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="portfolio-item animate-item" data-category="otro">
-                    <div class="portfolio-image">
-                        <img src="portfolio/img/promo-barber.png" alt="Promo Barber">
-                        <div class="portfolio-overlay">
-                            <h3>Promo Ma Barber</h3>
-                            <p>Diseño promocional</p>
-                            <span class="portfolio-tag">Publicidad</span>
-                        </div>
-                    </div>
-                </div>
+                <p class="print-portfolio-link">Portafolio completo: <span data-site-url data-suffix="#portafolio">corinaast.github.io/DM_Montesdeoca/#portafolio</span></p>
             </div>
         </div>
     </section>
@@ -510,6 +960,7 @@
                 <span class="section-tag animate-item">06</span>
                 <h2 class="section-title animate-item">Contacto<span class="accent">.</span></h2>
                 <div class="section-line animate-item"></div>
+                <p class="contact-intro animate-item">¿Tienes un proyecto o una vacante? Escríbeme y conversemos.</p>
             </div>
             <div class="contact-grid animate-item">
                 <a href="mailto:diegomontes1505@gmail.com" class="contact-card">
@@ -517,10 +968,15 @@
                     <span class="contact-card-label">Email</span>
                     <span class="contact-card-value">diegomontes1505@gmail.com</span>
                 </a>
-                <a href="tel:0992840546" class="contact-card">
+                <a href="https://wa.me/593992840546" class="contact-card" target="_blank" rel="noopener">
+                    <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <span class="contact-card-label">WhatsApp</span>
+                    <span class="contact-card-value">099 284 0546</span>
+                </a>
+                <a href="tel:+593992840546" class="contact-card">
                     <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
                     <span class="contact-card-label">Teléfono</span>
-                    <span class="contact-card-value">0992840546</span>
+                    <span class="contact-card-value">099 284 0546</span>
                 </a>
                 <div class="contact-card">
                     <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
@@ -530,6 +986,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -537,14 +994,36 @@
             <div class="footer-content">
                 <div class="footer-logo">DM<span class="accent">.</span></div>
                 <p class="footer-text">&copy; 2026 Diego Montesdeoca. Todos los derechos reservados.</p>
+                <p class="footer-note">Las marcas y logotipos mostrados en el portafolio pertenecen a sus respectivos propietarios.</p>
             </div>
         </div>
     </footer>
 
     <!-- Back to Top -->
-    <button class="back-to-top" id="backToTop">
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">
         <i class="fas fa-chevron-up"></i>
     </button>
+
+    <!-- Lightbox (visor de diseños) -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de diseños" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor"><i class="fas fa-xmark"></i></button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Diseño anterior"><i class="fas fa-chevron-left"></i></button>
+        <figure class="lightbox-figure">
+            <div class="lightbox-media">
+                <img class="lightbox-img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            </div>
+            <figcaption class="lightbox-caption">
+                <span class="lightbox-client" id="lightboxClient"></span>
+                <h3 class="lightbox-title" id="lightboxTitle"></h3>
+                <p class="lightbox-desc" id="lightboxDesc"></p>
+                <div class="lightbox-footer">
+                    <span class="lightbox-format" id="lightboxFormat"></span>
+                    <span class="lightbox-counter" id="lightboxCounter"></span>
+                </div>
+            </figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Diseño siguiente"><i class="fas fa-chevron-right"></i></button>
+    </div>
 
     <script src="script.js"></script>
 </body>
